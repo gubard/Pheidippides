@@ -2,6 +2,7 @@ using System;
 using System.Windows.Input;
 using Avalonia.Controls;
 using Avalonia.Threading;
+using Gaia.Helpers;
 using Gaia.Services;
 using Inanna.Helpers;
 using Inanna.Models;
@@ -18,8 +19,7 @@ public sealed class PheidippidesCommands
         IStringFormater stringFormater,
         IPheidippidesViewModelFactory viewModelFactory,
         IAlarmUiService alarmUiService,
-        ICommandFactory commandFactory,
-        ISafeExecuteWrapper safeExecuteWrapper
+        ICommandFactory commandFactory
     )
     {
         ShowEditAlarmCommand = commandFactory.CreateCommand<AlarmNotify>(
@@ -43,11 +43,9 @@ public sealed class PheidippidesCommands
                             var edit = parameters.CreateEdit(item.Id);
                             await dialogService.CloseMessageBoxAsync(c);
 
-                            return await alarmUiService.PostAsync(
-                                Guid.NewGuid(),
-                                new() { Edits = [edit] },
-                                c
-                            );
+                            return await alarmUiService
+                                .PostAsync(Guid.NewGuid(), new() { Edits = [edit] }, c)
+                                .ToResultAsync();
                         }),
                         null,
                         DialogButtonType.Primary
@@ -80,11 +78,9 @@ public sealed class PheidippidesCommands
                         var alarm = parameters.CreateAlarm(Guid.NewGuid());
                         await dialogService.CloseMessageBoxAsync(c);
 
-                        return await alarmUiService.PostAsync(
-                            Guid.NewGuid(),
-                            new() { Creates = [alarm] },
-                            c
-                        );
+                        return await alarmUiService
+                            .PostAsync(Guid.NewGuid(), new() { Creates = [alarm] }, c)
+                            .ToResultAsync();
                     }),
                     null,
                     DialogButtonType.Primary
@@ -119,11 +115,9 @@ public sealed class PheidippidesCommands
                         {
                             await dialogService.CloseMessageBoxAsync(c);
 
-                            return await alarmUiService.PostAsync(
-                                Guid.NewGuid(),
-                                new() { DeleteIds = [item.Id] },
-                                c
-                            );
+                            return await alarmUiService
+                                .PostAsync(Guid.NewGuid(), new() { DeleteIds = [item.Id] }, c)
+                                .ToResultAsync();
                         }),
                         null,
                         DialogButtonType.Primary

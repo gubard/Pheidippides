@@ -39,15 +39,13 @@ public sealed class DefaultAlarmScheduler : IAlarmScheduler, IDisposable
         ISoundPlayer soundPlayer,
         IDialogService dialogService,
         IAppResourceService appResourceService,
-        ICommandFactory commandFactory,
-        ISafeExecuteWrapper safeExecuteWrapper
+        ICommandFactory commandFactory
     )
     {
         _soundPlayer = soundPlayer;
         _dialogService = dialogService;
         _appResourceService = appResourceService;
         _commandFactory = commandFactory;
-        _safeExecuteWrapper = safeExecuteWrapper;
 
         using var stream = AssetLoader.Open(new("avares://Sprava/Assets/Sounds/Alarm.wav"));
         using var memoryStream = new MemoryStream();
@@ -91,7 +89,6 @@ public sealed class DefaultAlarmScheduler : IAlarmScheduler, IDisposable
     private readonly IAppResourceService _appResourceService;
     private readonly ReadOnlyMemory<byte> _soundData;
     private readonly ICommandFactory _commandFactory;
-    private readonly ISafeExecuteWrapper _safeExecuteWrapper;
 
     private async ValueTask CreateTask(AlarmNotify item)
     {
